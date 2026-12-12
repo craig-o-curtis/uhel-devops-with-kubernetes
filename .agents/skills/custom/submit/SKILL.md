@@ -53,7 +53,8 @@ say which one, and help the learner fix it. Then ask one question: "Merge the PR
 On yes:
 
 ```sh
-gh pr merge <branch> --merge --delete-branch
+gh pr view <branch> --json body -q .body > "$TMPDIR/pr-body.md"
+gh pr merge <branch> --squash --subject "Complete <n>" --body-file "$TMPDIR/pr-body.md" --delete-branch
 sha=$(gh pr view <branch> --json mergeCommit -q .mergeCommit.oid)
 gh release create <n> --target "$sha" --title "<n>" --notes "Exercise <n>: <short title>"
 git switch main
@@ -67,7 +68,7 @@ the course page), and the next section or exercise.
 ## Fixing a release
 
 If an exercise changes after release, merge the fix the same way. Then, after
-asking, move the release to the new merge commit:
+asking, move the release to the new squash commit:
 
 ```sh
 gh release delete <n> --cleanup-tag --yes
