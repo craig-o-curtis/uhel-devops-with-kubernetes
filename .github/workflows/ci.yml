@@ -1,0 +1,88 @@
+# Checks every pull request into main, and main itself after each merge.
+# Free: GitHub-hosted runners cost nothing on a public repo.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# A new push to the same branch cancels the run still going for the old one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Read-only by default; a job asks for more only if it needs it.
+permissions:
+  contents: read
+
+jobs:
+  markdown:
+    name: Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Same formatter the editor and the agent use. .prettierignore skips
+      # installed skills; .gitignore'd folders (context/, learning/) are skipped too.
+      - name: Formatting (Prettier)
+        run: npx --yes prettier@3.10.2 --check "**/*.md"
+
+      # The repo rule from AGENTS.md: 150 lines or fewer, except NOTES.md
+      # and installed skills.
+      - name: 150-line limit
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            case "$f" in
+              NOTES.md) continue ;;
+              .agents/skills/custom/*) ;;
+              .agents/skills/*) continue ;;
+            esac
+            n=$(wc -l < "$f")
+            if [ "$n" -gt 150 ]; then
+              echo "::error file=$f::$f has $n lines; the limit is 150. Split it with the progressive-disclosure skill."
+              fail=1
+            fi
+          done < <(git ls-files '*.md')
+          exit "$fail"
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write # lets gitleaks comment on the PR line with the leak
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history, so every commit in the PR is scanned
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  manifests:
+    name: Kubernetes manifests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install kubeconform
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz \
+            | tar -xz -C "$RUNNER_TEMP/bin" kubeconform
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      # Validates every YAML file in an app's manifests/ folder against the
+      # Kubernetes schemas. No cluster needed. Passes with a note until the
+      # first manifest exists.
+      - name: Validate manifests
+        run: |
+          files=$(find . -path '*/manifests/*' \( -name '*.yaml' -o -name '*.yml' \) -not -path './.git/*')
+          if [ -z "$files" ]; then
+            echo "No manifests yet. Nothing to validate."
+            exit 0
+          fi
+          echo "$files" | xargs kubeconform -strict -summary

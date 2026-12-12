@@ -34,7 +34,7 @@ Stop on the first failure and say what to fix:
 
 ## 2. Commit, push, open the PR
 
-Show `git status --short`. Stage only this exercise's files and any
+Show `git status --short`. Stage only this exercise's files, `NOTES.md`, and any
 `progressive-disclosure` splits (ask if anything else looks unrelated) and commit as `Complete <n>`, with no `Co-Authored-By`. Then:
 
 ```sh
@@ -48,7 +48,8 @@ out or soften it: it is how the repo stays honest about AI use.
 
 ## 3. Merge and release
 
-Ask one question: "Merge the PR for `<n>` into main and create release `<n>`?"
+First wait for CI: `gh pr checks <branch> --watch`. If a check fails, stop,
+say which one, and help the learner fix it. Then ask one question: "Merge the PR for `<n>` into main and create release `<n>`?"
 On yes:
 
 ```sh

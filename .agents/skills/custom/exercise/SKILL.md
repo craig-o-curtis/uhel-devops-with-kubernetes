@@ -18,7 +18,8 @@ failure.
    `git tag --list` for what is already released; a new app gets a new
    `snake_case` folder) and write the file in the format below. It is also the
    handoff between sessions, so keep **Progress** current.
-3. Branch `<n>` with `_` for `.` (exercise `1.1` → `1_1`). If not on it and the
+3. Branch `<n>` with `_` for `.` (exercise `1.1` → `1_1`). The lesson before
+   it usually started this branch: if already on it, go on. If not on it and the
    tree is clean: `git switch main`, `git pull` (if there is a remote), then
    `git switch -c <branch>`. If anything is uncommitted, ask first.
 4. Warm up: ask up to 2 due review questions from `learning/LEARNED.md`.

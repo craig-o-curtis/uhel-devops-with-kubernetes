@@ -1,5 +1,7 @@
 # Coursework for DevOps with Kubernetes, 2026, University of Helsinki
 
+[![CI](https://github.com/craig-o-curtis/uhel-devops-with-kubernetes/actions/workflows/ci.yml/badge.svg)](https://github.com/craig-o-curtis/uhel-devops-with-kubernetes/actions/workflows/ci.yml)
+
 Course link: <https://courses.mooc.fi/org/uh-cs/courses/devops-with-kubernetes-2026>
 
 ## Exercises

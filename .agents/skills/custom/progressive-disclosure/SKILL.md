@@ -25,6 +25,7 @@ Skip:
 - installed skills (any skill listed in `skills-lock.json`): they are not ours
   to edit
 - `context/` and `learning/`: git-ignored working notes
+- `NOTES.md`: the learner's course notes have no line limit
 
 ## 2. Count
 
@@ -59,7 +60,7 @@ topic per file.
 
 - **Agent files** (`AGENTS.md`, custom skills, `AI_ARCHITECTURE.md`): split them
   yourself, then show the result.
-- **The learner's files** (app READMEs, `NOTES.md`): show the plan and ask
+- **The learner's files** (app READMEs): show the plan and ask
   first. They wrote them; they decide how they are organised.
 
 ## 4. Split

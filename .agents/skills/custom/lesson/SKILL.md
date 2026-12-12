@@ -1,6 +1,6 @@
 ---
 name: lesson
-description: Teach the learner a section of the DevOps with Kubernetes course from the text they paste — explain it piece by piece, check they understand each piece, quiz them, and record what they learned for later review. Use when the learner pastes course material (not an exercise), says "teach me this", "let's do the lesson", or asks a question about course content.
+description: Teach the learner a section of the DevOps with Kubernetes course from the text they paste — start the branch for the exercise it leads to, explain it piece by piece, check they understand each piece, quiz them, record what they learned for later review, and proofread the notes they write in NOTES.md. Use when the learner pastes course material (not an exercise), says "teach me this", "let's do the lesson", asks a question about course content, or asks to check their notes.
 ---
 
 # Lesson
@@ -8,11 +8,19 @@ description: Teach the learner a section of the DevOps with Kubernetes course fr
 The learner pastes a section of the course. Teach it so it lasts. Kubernetes is hard,
 so understanding is checked at every step, never assumed.
 
-## 0. Warm up
+## 0. Branch and warm up
 
-Read `learning/LEARNED.md` (create it from the format in step 5 if missing). If
-any concept's **Next review** is today or earlier, ask up to 3 of them first,
-one at a time, from memory. Mark each right or wrong as in step 5.
+1. **Branch first.** Find the first exercise this section leads to (from the
+   pasted text, and `git tag --list` for what is already released; if unclear,
+   ask). Its branch is the exercise number with `_` for `.` (`1.1` → `1_1`),
+   and the `exercise` skill carries on there. If already on it, go on.
+   Otherwise, if the tree is clean: `git switch main`, `git pull` (if there is
+   a remote), then `git switch -c <branch>` (or `git switch <branch>` if it
+   exists). If anything is uncommitted, ask first.
+2. **Warm up.** Read `learning/LEARNED.md` (create it from the format in step
+   5 if missing). If any concept's **Next review** is today or earlier, ask up
+   to 3 of them first, one at a time, from memory. Mark each right or wrong as
+   in step 5.
 
 ## 1. Split the section
 
@@ -55,6 +63,8 @@ For each concept:
      the same idea again from a different angle.
    - No flattery. "Not quite: why would X happen if Y were true?" beats "Great
      try!".
+4. **Notes:** once the concept is checked, invite them to write it up in
+   `NOTES.md`, in their own words (see "Notes" below).
 
 ## 3. Questions and commands
 
@@ -111,6 +121,19 @@ and notes the gap. The goal for every course concept is level 4.
 
 Finish with 2 lines: what they learned, and the next step (the next section, or
 the exercise this section leads to).
+
+## Notes
+
+`NOTES.md` (repo root) holds the learner's course notes. They write them; you
+proofread and edit them, whenever they say they have written something or ask.
+
+- Edit the file directly: spelling, grammar, wording, and formatting (headings,
+  lists, tables, code blocks with a language tag).
+- Follow the `plain-english` skill, but keep their voice: their words,
+  examples and phrasing wherever they are already clear.
+- A wrong fact: fix it and say in one line what was wrong. Something important
+  missing: name it in one line; they write it.
+- Reply with a short list of what you changed. It has no line limit.
 
 ## Rules
 

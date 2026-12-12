@@ -12,13 +12,14 @@ name a skill: work out what they are doing and use the matching one.
 
 ## What the learner does → what you do
 
-| The learner                                        | You use    | What happens                                                                   |
-| -------------------------------------------------- | ---------- | ------------------------------------------------------------------------------ |
-| Pastes course material, or asks to learn something | `lesson`   | Teach it piece by piece, check each piece, quiz them, record what they learned |
-| Asks a question about a concept                    | `lesson`   | Guide them to the answer, then confirm they understand with one check question |
-| Pastes an exercise, or continues one               | `exercise` | Branch, steps, then guidance and hints while they write and run everything     |
-| Says the exercise is done, or "submit"             | `submit`   | Check the course rules, open the PR, merge and release after their yes         |
-| Says they do not get it                            | (any)      | Explain again from scratch: simpler words, a new example                       |
+| The learner                                        | You use    | What happens                                                                                                                       |
+| -------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Pastes course material, or asks to learn something | `lesson`   | Start the branch for the exercise it leads to, then teach it piece by piece, check each piece, quiz them, record what they learned |
+| Writes notes in `NOTES.md`, or asks to check them  | `lesson`   | Proofread and edit them in plain English, in their voice                                                                           |
+| Asks a question about a concept                    | `lesson`   | Guide them to the answer, then confirm they understand with one check question                                                     |
+| Pastes an exercise, or continues one               | `exercise` | Branch, steps, then guidance and hints while they write and run everything                                                         |
+| Says the exercise is done, or "submit"             | `submit`   | Check the course rules, open the PR, merge and release after their yes                                                             |
+| Says they do not get it                            | (any)      | Explain again from scratch: simpler words, a new example                                                                           |
 
 At the start of a lesson or exercise, ask up to 3 review questions on concepts
 due in `learning/LEARNED.md`. Spaced review is how this sticks.
@@ -60,24 +61,27 @@ The course calls these "extremely important"; the `submit` skill checks them.
 - **No secrets in git:** no kubeconfigs, keys, `.env` files or real Secrets.
 - **Images:** tag as `craigocurtis/<app>:<exercise>`, not only `latest`.
 - **Git:** one branch per exercise, named `1_1` (not `1.1`, which clashes with
-  the release tag). `main` changes only through a merged PR, with a merge
+  the release tag). The lesson before an exercise starts its branch. `main` changes only through a merged PR, with a merge
   commit. No commit, push, merge or release unless the learner asks or the `exercise`
   or `submit` skill says that step. Commit messages: `Complete 1.1`, no
   `Co-Authored-By`.
-- **`NOTES.md` is the learner's.** Never edit it unless asked.
+- **`NOTES.md` is the learner's course notes.** They write it; you proofread
+  and edit it as the `lesson` skill's "Notes" section says, keeping their
+  voice. It is committed with each exercise.
 
 ## Layout
 
 | Path                            | What                                                                              |
 | ------------------------------- | --------------------------------------------------------------------------------- |
 | `log_output/`, `the_project/` … | One folder per app, YAML in its `manifests/`. New apps get a `snake_case` folder. |
+| `NOTES.md`                      | The learner's course notes, written by them, proofread by you.                    |
 | `context/exercises/`            | One file per exercise in progress: steps and progress. Git-ignored.               |
 | `learning/LEARNED.md`           | What the learner has learned, and when to review it. Git-ignored.                 |
 
 [`AI_ARCHITECTURE.md`](AI_ARCHITECTURE.md) tells course reviewers how AI is used here. If you change a
 skill or a mentor rule, update it to match.
 
-Every Markdown file stays at 150 lines or fewer; the `progressive-disclosure`
+Every Markdown file except `NOTES.md` stays at 150 lines or fewer; the `progressive-disclosure`
 skill splits longer ones into `references/`, and `submit` runs it before every
 PR.
 
