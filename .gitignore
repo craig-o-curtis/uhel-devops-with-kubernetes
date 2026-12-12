@@ -1,0 +1,20 @@
+node_modules/
+
+dist/
+build/
+
+.env
+.env.local
+
+*.log
+npm-debug.log*
+
+.DS_Store
+
+coverage/
+
+# Agent working files (plans, handoff)
+context/
+
+# /teach lessons and learning record (Craig's, not the course's)
+learning/
