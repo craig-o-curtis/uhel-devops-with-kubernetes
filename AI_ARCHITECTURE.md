@@ -16,18 +16,21 @@ impossible". The setup below exists so that I learn the fundamentals.
 | The AI does                                                                 | The AI does not                                          |
 | --------------------------------------------------------------------------- | -------------------------------------------------------- |
 | Explains the course text I paste, one concept at a time                     | Write exercise code or manifests unless I explicitly ask |
-| Checks my understanding with questions after each concept                   | Edit files I wrote without being asked                   |
+| Checks my understanding with questions after each concept                   | Edit my code or manifests without being asked            |
 | Quizzes me, and asks review questions days later                            | Run commands that change my cluster or images            |
 | Gives hints when I am stuck: a question, then a doc link, then a field name | Search for or copy other students' solutions             |
 | Reviews my manifests and points at problems as questions                    | Hide when it gave me more than a hint (see "Disclosure") |
+| Proofreads the notes I write in `NOTES.md`, keeping my voice                | Write my notes for me                                    |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
     C[Course page] -->|I paste a section| L[lesson skill]
-    C -->|I paste an exercise| E[exercise skill]
+    L -->|starts the exercise branch| E[exercise skill]
+    C -->|I paste the exercise| E
     L -->|teach, check, quiz| R[(learning record)]
+    L -->|I write, the AI proofreads| N[NOTES.md]
     E -->|hints and questions while I write the code| M[my code and manifests]
     M --> K[check-manifests skill]
     K -->|problems reported as questions| E
@@ -36,16 +39,16 @@ flowchart LR
     R -->|review questions at the next session| L
 ```
 
-| Part                     | File                                            | Role                                                                                                                                                      |
-| ------------------------ | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Instructions             | [`AGENTS.md`](AGENTS.md)                        | The rules every session follows: mentor rules, course rules, $0 cloud limit, git rules                                                                    |
-| `lesson`                 | `.agents/skills/custom/lesson/`                 | Teaches pasted course text by asking questions (method adapted from Jane Street's MIT-licensed `socratic-tutor`), quizzes, tracks a 0–5 level per concept |
-| `exercise`               | `.agents/skills/custom/exercise/`               | Guides one exercise with questions and hints; I write and run everything                                                                                  |
-| `check-manifests`        | `.agents/skills/custom/check-manifests/`        | Validates my manifests (schema, dry run, wiring) and reports; never edits them                                                                            |
-| `submit`                 | `.agents/skills/custom/submit/`                 | Checks the course's submission rules, opens the PR, and creates the release after my yes                                                                  |
-| `progressive-disclosure` | `.agents/skills/custom/progressive-disclosure/` | Keeps every Markdown file at 150 lines or fewer, moving detail into `references/`; runs before each PR                                                    |
-| `plain-english`          | `.agents/skills/custom/plain-english/`          | Writing style for docs, commits and replies                                                                                                               |
-| Installed skills         | [`skills-lock.json`](skills-lock.json)          | Third-party skills, pinned by commit. `wait-what` re-explains something that did not land                                                                 |
+| Part                     | File                                            | Role                                                                                                                                                                                                                    |
+| ------------------------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Instructions             | [`AGENTS.md`](AGENTS.md)                        | The rules every session follows: mentor rules, course rules, $0 cloud limit, git rules                                                                                                                                  |
+| `lesson`                 | `.agents/skills/custom/lesson/`                 | Starts the branch for the next exercise, teaches pasted course text by asking questions (method adapted from Jane Street's MIT-licensed `socratic-tutor`), quizzes, tracks a 0–5 level per concept, proofreads my notes |
+| `exercise`               | `.agents/skills/custom/exercise/`               | Guides one exercise with questions and hints; I write and run everything                                                                                                                                                |
+| `check-manifests`        | `.agents/skills/custom/check-manifests/`        | Validates my manifests (schema, dry run, wiring) and reports; never edits them                                                                                                                                          |
+| `submit`                 | `.agents/skills/custom/submit/`                 | Checks the course's submission rules, opens the PR, and creates the release after my yes                                                                                                                                |
+| `progressive-disclosure` | `.agents/skills/custom/progressive-disclosure/` | Keeps every Markdown file except `NOTES.md` at 150 lines or fewer, moving detail into `references/`; runs before each PR                                                                                                |
+| `plain-english`          | `.agents/skills/custom/plain-english/`          | Writing style for docs, commits and replies                                                                                                                                                                             |
+| Installed skills         | [`skills-lock.json`](skills-lock.json)          | Third-party skills, pinned by commit. `wait-what` re-explains something that did not land                                                                                                                               |
 
 `CLAUDE.md` only points Claude Code at `AGENTS.md`.
 
@@ -72,6 +75,9 @@ each release shows how much help it had.
 
 - **Exercise solutions** (the app code and manifests in each app folder): written
   by me, with the help described above, disclosed per exercise.
+- **Course notes** (`NOTES.md`): written by me. The AI proofreads them and
+  edits spelling, wording and formatting, keeping my voice. If a fact is
+  wrong it corrects it and tells me what was wrong. It does not add content.
 - **Repository setup**: the folder layout, `README.md` structure, editor
   settings, `AGENTS.md`, the custom skills and this document were written with
   the AI's help.

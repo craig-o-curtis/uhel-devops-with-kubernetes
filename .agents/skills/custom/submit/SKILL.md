@@ -34,7 +34,7 @@ Stop on the first failure and say what to fix:
 
 ## 2. Commit, push, open the PR
 
-Show `git status --short`. Stage only this exercise's files and any
+Show `git status --short`. Stage only this exercise's files, `NOTES.md`, and any
 `progressive-disclosure` splits (ask if anything else looks unrelated) and commit as `Complete <n>`, with no `Co-Authored-By`. Then:
 
 ```sh
