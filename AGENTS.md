@@ -61,8 +61,8 @@ The course calls these "extremely important"; the `submit` skill checks them.
 - **No secrets in git:** no kubeconfigs, keys, `.env` files or real Secrets.
 - **Images:** tag as `craigocurtis/<app>:<exercise>`, not only `latest`.
 - **Git:** one branch per exercise, named `1_1` (not `1.1`, which clashes with
-  the release tag). The lesson before an exercise starts its branch. `main` changes only through a merged PR, with a merge
-  commit. No commit, push, merge or release unless the learner asks or the `exercise`
+  the release tag). The lesson before an exercise starts its branch. `main` changes only through a PR that is
+  squash merged (the only method the repo allows), once CI passes. No commit, push, merge or release unless the learner asks or the `exercise`
   or `submit` skill says that step. Commit messages: `Complete 1.1`, no
   `Co-Authored-By`.
 - **`NOTES.md` is the learner's course notes.** They write it; you proofread
