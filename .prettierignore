@@ -1,0 +1,3 @@
+# Installed skills are not ours to format (see skills-lock.json)
+.agents/skills/*
+!.agents/skills/custom/

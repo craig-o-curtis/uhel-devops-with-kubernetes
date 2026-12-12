@@ -79,8 +79,9 @@ each release shows how much help it had.
   edits spelling, wording and formatting, keeping my voice. If a fact is
   wrong it corrects it and tells me what was wrong. It does not add content.
 - **Repository setup**: the folder layout, `README.md` structure, editor
-  settings, `AGENTS.md`, the custom skills and this document were written with
-  the AI's help.
+  settings, `AGENTS.md`, the custom skills, the CI workflow
+  (`.github/workflows/ci.yml`) and this document were written with the AI's
+  help.
 
 ## What stays private
 

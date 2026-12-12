@@ -48,7 +48,8 @@ out or soften it: it is how the repo stays honest about AI use.
 
 ## 3. Merge and release
 
-Ask one question: "Merge the PR for `<n>` into main and create release `<n>`?"
+First wait for CI: `gh pr checks <branch> --watch`. If a check fails, stop,
+say which one, and help the learner fix it. Then ask one question: "Merge the PR for `<n>` into main and create release `<n>`?"
 On yes:
 
 ```sh
